@@ -1,0 +1,27 @@
+# Tableau de Bord — TP Administration Systeme Linux
+
+**Date limite de rendu** : `dimanche 3 janvier 2027 a 23h59 (Europe/Paris)` (horodatage Git faisant foi).
+
+## Equipe (1 a 3 membres maximum)
+
+| NOM | Prenom | GitHub |
+| :--- | :--- | :--- |
+| CELIAN | celian | `@minicel42-dot` |
+
+- **Identifiant deterministe (graine)** : `5cbfd3`
+- **Port Web attribue (M05)** : `8643`
+
+## Issue Tracker (`issues/`)
+
+<!-- >>> issues-index >>> -->
+| ID | Titre | Module | Type | Severite | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ISSUE-001 | [Commandes de base, Arborescence Commandes de base, Arborescence Titre court et precis Liens symboliques de l'incident ou du sous-probleme Liens symboliques](issues/001-commandes-de-base-arborescence-liens-symboliques.md) | `M01-fs-links` | `incident` | `high` | `open` |
+| ISSUE-002 | [Ligne de commande avancee, Pipes, Variables Ligne de commande avancee, Pipes, Variables Titre court et precis Nested Commands de l'incident ou du sous-probleme Nested Commands](issues/002-ligne-de-commande-avancee-pipes-variables-nested.md) | `M02-pipes-vars` | `automation` | `high` | `open` |
+<!-- <<< issues-index <<< -->
+
+## Bilan reflexif de l'equipe
+
+<!-- >>> bilan-equipe >>> -->
+(A completer par l'equipe avant le rendu final : ce qui a bien fonctionne, les plus gros blocages rencontres, et ce que vous retenez de la demarche de diagnostic.)
+<!-- <<< bilan-equipe <<< -->
