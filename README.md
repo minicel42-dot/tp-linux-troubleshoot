@@ -19,6 +19,7 @@
 | ISSUE-001 | [Commandes de base, Arborescence Commandes de base, Arborescence Titre court et precis Liens symboliques de l'incident ou du sous-probleme Liens symboliques](issues/001-commandes-de-base-arborescence-liens-symboliques.md) | `M01-fs-links` | `incident` | `high` | `open` |
 | ISSUE-002 | [Ligne de commande avancee, Pipes, Variables Ligne de commande avancee, Pipes, Variables Titre court et precis Nested Commands de l'incident ou du sous-probleme Nested Commands](issues/002-ligne-de-commande-avancee-pipes-variables-nested.md) | `M02-pipes-vars` | `automation` | `high` | `open` |
 | ISSUE-003 | [Gestion des Processus (fuites, CPU, zombies)](issues/003-gestion-des-processus-fuites-cpu-zombies.md) | `M03-processes` | `performance` | `high` | `open` |
+| ISSUE-004 | [Utilisateurs, Permissions avancees Utilisateurs, Permissions avancees Titre court et precis /etc/pam.d/ de l'incident ou du sous-probleme /etc/pam.d/](issues/004-utilisateurs-permissions-avancees-etc-pam-d.md) | `M04-users-pam` | `security-pam` | `high` | `open` |
 <!-- <<< issues-index <<< -->
 
 ## Bilan reflexif de l'equipe
