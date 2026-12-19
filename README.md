@@ -24,6 +24,7 @@
 | ISSUE-006 | [Analyse de Logs (journalctl, /var/log) Analyse de Logs (journalctl, /var/log) Titre court et precis Logrotate de l'incident ou du sous-probleme Logrotate](issues/006-analyse-de-logs-journalctl-var-log-logrotate.md) | `M06-logs-rotate` | `incident` | `high` | `open` |
 | ISSUE-007 | [Scripting Bash defensif Scripting Bash defensif Titre court et precis Automatisation Cron de l'incident ou du sous-probleme Automatisation Cron](issues/007-scripting-bash-defensif-automatisation-cron.md) | `M07-bash-cron` | `automation` | `high` | `open` |
 | ISSUE-008 | [Systemd severe : Unite critique defaillante](issues/008-systemd-severe-unite-critique-defaillante.md) | `M08-systemd` | `incident` | `high` | `open` |
+| ISSUE-009 | [Session Graphique Session Graphique Titre court et precis Audio : Wayland Titre court et precis PipeWire de l'incident ou du sous-probleme Audio : Wayland Session Graphique Titre court et precis Audio : Wayland Titre court et precis PipeWire de l'incident ou du sous-probleme PipeWire](issues/009-session-graphique-audio-wayland-pipewire.md) | `M09-wayland-pipewire` | `incident` | `high` | `open` |
 <!-- <<< issues-index <<< -->
 
 ## Bilan reflexif de l'equipe
