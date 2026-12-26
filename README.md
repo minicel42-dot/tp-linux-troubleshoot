@@ -16,15 +16,15 @@
 <!-- >>> issues-index >>> -->
 | ID | Titre | Module | Type | Severite | Statut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ISSUE-001 | [Commandes de base, Arborescence Commandes de base, Arborescence Titre court et precis Liens symboliques de l'incident ou du sous-probleme Liens symboliques](issues/001-commandes-de-base-arborescence-liens-symboliques.md) | `M01-fs-links` | `incident` | `high` | `open` |
-| ISSUE-002 | [Ligne de commande avancee, Pipes, Variables Ligne de commande avancee, Pipes, Variables Titre court et precis Nested Commands de l'incident ou du sous-probleme Nested Commands](issues/002-ligne-de-commande-avancee-pipes-variables-nested.md) | `M02-pipes-vars` | `automation` | `high` | `open` |
-| ISSUE-003 | [Gestion des Processus (fuites, CPU, zombies)](issues/003-gestion-des-processus-fuites-cpu-zombies.md) | `M03-processes` | `performance` | `high` | `open` |
-| ISSUE-004 | [Utilisateurs, Permissions avancees Utilisateurs, Permissions avancees Titre court et precis /etc/pam.d/ de l'incident ou du sous-probleme /etc/pam.d/](issues/004-utilisateurs-permissions-avancees-etc-pam-d.md) | `M04-users-pam` | `security-pam` | `high` | `open` |
-| ISSUE-005 | [Construction : Service Web Nginx Construction : Service Web Nginx Titre court et precis VirtualHost de l'incident ou du sous-probleme VirtualHost](issues/005-construction-service-web-nginx-virtualhost.md) | `M05-web-nginx` | `build-deployment` | `high` | `open` |
-| ISSUE-006 | [Analyse de Logs (journalctl, /var/log) Analyse de Logs (journalctl, /var/log) Titre court et precis Logrotate de l'incident ou du sous-probleme Logrotate](issues/006-analyse-de-logs-journalctl-var-log-logrotate.md) | `M06-logs-rotate` | `incident` | `high` | `open` |
-| ISSUE-007 | [Scripting Bash defensif Scripting Bash defensif Titre court et precis Automatisation Cron de l'incident ou du sous-probleme Automatisation Cron](issues/007-scripting-bash-defensif-automatisation-cron.md) | `M07-bash-cron` | `automation` | `high` | `open` |
-| ISSUE-008 | [Systemd severe : Unite critique defaillante](issues/008-systemd-severe-unite-critique-defaillante.md) | `M08-systemd` | `incident` | `high` | `open` |
-| ISSUE-009 | [Session Graphique Session Graphique Titre court et precis Audio : Wayland Titre court et precis PipeWire de l'incident ou du sous-probleme Audio : Wayland Session Graphique Titre court et precis Audio : Wayland Titre court et precis PipeWire de l'incident ou du sous-probleme PipeWire](issues/009-session-graphique-audio-wayland-pipewire.md) | `M09-wayland-pipewire` | `incident` | `high` | `open` |
+| ISSUE-001 | [Liens symboliques casses et nettoyage de staging dans m01](issues/001-commandes-de-base-arborescence-liens-symboliques.md) | `M01-fs-links` | `incident` | `high` | `resolved` |
+| ISSUE-002 | [Pipeline d'analyse de raw_events.log et generation de summary.env](issues/002-ligne-de-commande-avancee-pipes-variables-nested.md) | `M02-pipes-vars` | `automation` | `high` | `resolved` |
+| ISSUE-003 | [Arret du processus runaway_5cbfd3.sh et trace postmortem.txt](issues/003-gestion-des-processus-fuites-cpu-zombies.md) | `M03-processes` | `performance` | `high` | `resolved` |
+| ISSUE-004 | [Permissions avancees m04, groupe tpaudit_5cbf et controle PAM](issues/004-utilisateurs-permissions-avancees-etc-pam-d.md) | `M04-users-pam` | `security-pam` | `high` | `resolved` |
+| ISSUE-005 | [Configuration et activation du virtualhost Nginx tp-5cbfd3 (port 8643)](issues/005-construction-service-web-nginx-virtualhost.md) | `M05-web-nginx` | `build-deployment` | `high` | `resolved` |
+| ISSUE-006 | [Diagnostic ERR_DISK_FLOOD_5cbfd3 et rotation logrotate tp-noisy-5cbf](issues/006-analyse-de-logs-journalctl-var-log-logrotate.md) | `M06-logs-rotate` | `incident` | `high` | `resolved` |
+| ISSUE-007 | [Script de sauvegarde defensif tp-backup-5cbf.sh et planification cron](issues/007-scripting-bash-defensif-automatisation-cron.md) | `M07-bash-cron` | `automation` | `high` | `resolved` |
+| ISSUE-008 | [Reparation de l'unite systemd critique tp-worker-5cbf.service](issues/008-systemd-severe-unite-critique-defaillante.md) | `M08-systemd` | `incident` | `high` | `resolved` |
+| ISSUE-009 | [Restauration de l'environnement Wayland et du bridge PipeWire utilisateur](issues/009-session-graphique-audio-wayland-pipewire.md) | `M09-wayland-pipewire` | `incident` | `high` | `resolved` |
 <!-- <<< issues-index <<< -->
 
 ## Bilan reflexif de l'equipe
