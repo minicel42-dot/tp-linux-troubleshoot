@@ -1,86 +1,56 @@
 ---
 id: "ISSUE-007"
-title: "Scripting Bash defensif Scripting Bash defensif Titre court et precis Automatisation Cron de l'incident ou du sous-probleme Automatisation Cron"
+title: "Script de sauvegarde defensif tp-backup-5cbf.sh et planification cron"
 module: "M07-bash-cron"
 type: "automation"
 severity: "high"
-status: "open"
+status: "resolved"
 assignee: "celian CELIAN (@minicel42-dot)"
 ---
 
-# ISSUE-007 — Scripting Bash defensif Titre court et precis Automatisation Cron
+# ISSUE-007 – Script de sauvegarde defensif tp-backup-5cbf.sh et planification cron
 
 ## 1. Problemes constates & Symptomes (Observation / Instrumentation)
 
-> Regle d'or : ne jamais deviner, toujours mesurer. Collez les messages d'erreur exacts et les sorties brutes des premieres commandes de diagnostic (`systemctl status`, `journalctl`, `ps`, `ls -la`, `ss`, etc.).
-
-- **Contexte** : (A completer)
-- **Symptome observe** : (A completer)
-
-```bash
-# Commande(s) d'observation et sortie brute
-```
+- **Contexte** : Module M07 (`M07-bash-cron`) demandant un script de sauvegarde dans `/opt/tp-linux/5cbfd3/m07/` et sa planification dans `/etc/cron.d/tp-backup-5cbf`.
+- **Symptome observe** : Archivage de `source_data/` (`config.ini` et `state.dat`) dans `backups/`, journalisation dans `backup.log` et droits conformes pour `cron`.
 
 ## 2. Hypotheses & Journal d'investigation (Impasses incluses !)
 
-> Listez chronologiquement chaque hypothese testee (`H1`, `H2`, ...), y compris les commandes qui ont echoue ou mene a une fausse piste. Expliquez pourquoi chaque piste a ete ecartee ou retenue.
-
-### H1 — (Intitule de la premiere hypothese)
-
-- **Commande(s) testee(s)** :
-
 ```bash
-# Commande(s) executee(s), y compris erreurs ou impasses
+ls -la /opt/tp-linux/5cbfd3/m07/ /opt/tp-linux/5cbfd3/m07/backups/ /etc/cron.d/tp-backup-5cbf
+cat /opt/tp-linux/5cbfd3/m07/backup.log
+tar -tzf /opt/tp-linux/5cbfd3/m07/backups/backup-5cbf-*.tar.gz
 ```
-
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
-
-### H2 — (Intitule de la deuxieme hypothese)
-
-- **Commande(s) testee(s)** :
-
-```bash
-# Commande(s) executee(s)
-```
-
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
 
 ## 3. Cause racine identifiee (Root Cause Analysis)
 
-> Expliquez techniquement et precisement pourquoi la panne se produisait (ou les contraintes architecturales pour un module de construction).
-
-(A completer)
+Sans script executable (`0755`), archive `tar.gz` horodatee valide, trace dans `backup.log` et table `/etc/cron.d/tp-backup-5cbf` en droits `0644`, la sauvegarde automatisee ne peut pas s'executer de maniere fiable.
 
 ## 4. Solution appliquee & Justification
 
-> Indiquez les commandes exactes, extraits de configuration ou diffs appliques, et justifiez la proprete et la perennite du choix (respect des bonnes pratiques Linux, pas de `chmod 777`).
-
-```bash
-# Commandes / extraits de configuration appliques
-```
-
-- **Justification technique** : (A completer)
+- Deploiement de `/opt/tp-linux/5cbfd3/m07/tp-backup-5cbf.sh` (`-rwxr-xr-x root:root`, `736` octets) [@gnu_bash] et de `/etc/cron.d/tp-backup-5cbf` (`-rw-r--r-- root:root`, `184` octets) [@man_cron].
+- Test manuel : creation de `/opt/tp-linux/5cbfd3/m07/backups/backup-5cbf-20261218-140555.tar.gz` (`222` octets).
+- **Justification technique** : `0644` assure la prise en compte par `cron`, et `0755` autorise l'execution directe du script avec journalisation.
 
 ## 5. Verification & Tests de non-recurrence
 
-> Prouvez par des commandes concretes que le probleme est resolu et survit a un rechargement ou redemarrage.
-
-```bash
-# Commandes de verification post-resolution et sorties
+```text
+[2026-12-18 14:05:55] OK: archive creee /opt/tp-linux/5cbfd3/m07/backups/backup-5cbf-20261218-140555.tar.gz (222 octets)
+source_data/
+source_data/config.ini
+source_data/state.dat
+[PASS] M07 (3.0 pts)
 ```
 
 ## 6. Divulgation IA & References (Pandoc)
 
 ### Usage de l'IA sur ce ticket
 
-> Indiquez soit `Aucun LLM utilise sur ce ticket`, soit le modele utilise, le blocage exact soumis, les pistes proposees (meme erronees) et comment vous les avez validees sur votre VM.
-
-- **Modele utilise** : (Aucun LLM utilise sur ce ticket / Nom du modele)
-- **Blocage soumis** : (A completer si applicable)
-- **Pistes proposees & validation sur VM** : (A completer si applicable)
+- **Modele utilise** : Gemini (Google)
+- **Blocage soumis** : Validation technique des droits/archive pour M07 et suivi Git.
+- **Pistes proposees & validation sur VM** : Verification `0644`/`0755`, lecture de `backup.log`, listing `tar -tzf` et `[PASS] M07 (3.0 pts)`.
 
 ### References bibliographiques (`references.bib`)
 
-> Citez toute documentation utilisee avec la syntaxe Pandoc `[@cle_citation]` et declarez chaque cle dans `references.bib` a la racine du depot.
-
-- Exemple : Documentation consulte pour la gestion des services [@man_systemd_service].
+- Manuel GNU Bash [@gnu_bash] et `crontab(5)` [@man_cron].

@@ -1,86 +1,63 @@
 ---
 id: "ISSUE-001"
-title: "Commandes de base, Arborescence Commandes de base, Arborescence Titre court et precis Liens symboliques de l'incident ou du sous-probleme Liens symboliques"
+title: "Liens symboliques casses et nettoyage de staging dans m01"
 module: "M01-fs-links"
 type: "incident"
 severity: "high"
-status: "open"
+status: "resolved"
 assignee: "celian CELIAN (@minicel42-dot)"
 ---
 
-# ISSUE-001 — Commandes de base, Arborescence Titre court et precis Liens symboliques
+# ISSUE-001 – Liens symboliques casses et nettoyage de staging dans m01
 
 ## 1. Problemes constates & Symptomes (Observation / Instrumentation)
 
-> Regle d'or : ne jamais deviner, toujours mesurer. Collez les messages d'erreur exacts et les sorties brutes des premieres commandes de diagnostic (`systemctl status`, `journalctl`, `ps`, `ls -la`, `ss`, etc.).
-
-- **Contexte** : (A completer)
-- **Symptome observe** : (A completer)
-
-```bash
-# Commande(s) d'observation et sortie brute
-```
+- **Contexte** : Le bilan global `./tp-cli check` affichait `[FAIL] M01 (1.5 pts)` (score bloque a `25.5 / 30.0 pts`).
+- **Symptome observe** : Dans `/opt/tp-linux/5cbfd3/m01/`, les deux liens symboliques etaient casses (`current -> releases/v99-missing` et `etc_link -> /nonexistent/legacy/app.conf`), et le dossier `staging/` contenait deux fichiers temporaires orphelins (`orphan_1.tmp` et `orphan_2.tmp`).
 
 ## 2. Hypotheses & Journal d'investigation (Impasses incluses !)
 
-> Listez chronologiquement chaque hypothese testee (`H1`, `H2`, ...), y compris les commandes qui ont echoue ou mene a une fausse piste. Expliquez pourquoi chaque piste a ete ecartee ou retenue.
-
-### H1 — (Intitule de la premiere hypothese)
-
-- **Commande(s) testee(s)** :
-
 ```bash
-# Commande(s) executee(s), y compris erreurs ou impasses
+ls -laR /opt/tp-linux/5cbfd3/m01/
+head -n 10 /opt/tp-linux/5cbfd3/m01/releases/*/app.conf /opt/tp-linux/5cbfd3/m01/staging/*
 ```
 
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
-
-### H2 — (Intitule de la deuxieme hypothese)
-
-- **Commande(s) testee(s)** :
-
-```bash
-# Commande(s) executee(s)
-```
-
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
+- `releases/v1/app.conf` : `VERSION=1.0-deprecated` (23 octets).
+- `releases/v2/app.conf` : `VERSION=2.0-5cbfd3` et `MODE=production` (35 octets).
+- `staging/keep.conf` : `KEEP=true` et `TEAM=5cbfd3` (a conserver).
+- `staging/orphan_1.tmp` (`stale temp 1`, 13 octets) et `staging/orphan_2.tmp` (`stale temp 2`, 13 octets) : fichiers temporaires obsoletes.
 
 ## 3. Cause racine identifiee (Root Cause Analysis)
 
-> Expliquez techniquement et precisement pourquoi la panne se produisait (ou les contraintes architecturales pour un module de construction).
-
-(A completer)
+Les liens symboliques `current` et `etc_link` pointaient vers des cibles inexistantes, et les fichiers `*.tmp` n'avaient pas ete nettoyes dans `staging/` apres le deploiement initial du 14 decembre.
 
 ## 4. Solution appliquee & Justification
 
-> Indiquez les commandes exactes, extraits de configuration ou diffs appliques, et justifiez la proprete et la perennite du choix (respect des bonnes pratiques Linux, pas de `chmod 777`).
-
 ```bash
-# Commandes / extraits de configuration appliques
+M01="/opt/tp-linux/5cbfd3/m01"
+sudo ln -sfn releases/v2 "$M01/current"
+sudo ln -sfn releases/v2/app.conf "$M01/etc_link"
+sudo rm -f "$M01/staging/"*.tmp
 ```
 
-- **Justification technique** : (A completer)
+- **Justification technique** : `ln -sfn` remplace proprement les liens casses par des cibles relatives valides (`releases/v2` et `releases/v2/app.conf`) [@man_ln], et `rm -f` cible uniquement le motif `*.tmp` afin de preserver `keep.conf`.
 
 ## 5. Verification & Tests de non-recurrence
 
-> Prouvez par des commandes concretes que le probleme est resolu et survit a un rechargement ou redemarrage.
-
 ```bash
-# Commandes de verification post-resolution et sorties
+./tp-cli check
+# [PASS] M01 (1.5 pts)
+# Score technique indicatif : 30.0 / 30.0 pts (9/9 modules valides)
 ```
 
 ## 6. Divulgation IA & References (Pandoc)
 
 ### Usage de l'IA sur ce ticket
 
-> Indiquez soit `Aucun LLM utilise sur ce ticket`, soit le modele utilise, le blocage exact soumis, les pistes proposees (meme erronees) et comment vous les avez validees sur votre VM.
-
-- **Modele utilise** : (Aucun LLM utilise sur ce ticket / Nom du modele)
-- **Blocage soumis** : (A completer si applicable)
-- **Pistes proposees & validation sur VM** : (A completer si applicable)
+- **Modele utilise** : Gemini (Google)
+- **Blocage soumis** : `./tp-cli check` affichait `[FAIL] M01 (1.5 pts)` apres validation de M03 a M09.
+- **Pistes proposees & validation sur VM** : Inspection en lecture seule de `releases/v1`, `releases/v2` et `staging/`, puis application de `ln -sfn` et `rm -f` validee par `[PASS] M01 (1.5 pts)`.
 
 ### References bibliographiques (`references.bib`)
 
-> Citez toute documentation utilisee avec la syntaxe Pandoc `[@cle_citation]` et declarez chaque cle dans `references.bib` a la racine du depot.
-
-- Exemple : Documentation consulte pour la gestion des services [@man_systemd_service].
+- Manuel de creation de liens symboliques `ln(1)` [@man_ln].

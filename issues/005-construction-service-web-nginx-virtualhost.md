@@ -1,86 +1,68 @@
 ---
 id: "ISSUE-005"
-title: "Construction : Service Web Nginx Construction : Service Web Nginx Titre court et precis VirtualHost de l'incident ou du sous-probleme VirtualHost"
+title: "Configuration et activation du virtualhost Nginx tp-5cbfd3 (port 8643)"
 module: "M05-web-nginx"
 type: "build-deployment"
 severity: "high"
-status: "open"
+status: "resolved"
 assignee: "celian CELIAN (@minicel42-dot)"
 ---
 
-# ISSUE-005 — Construction : Service Web Nginx Titre court et precis VirtualHost
+# ISSUE-005 – Configuration et activation du virtualhost Nginx tp-5cbfd3 (port 8643)
 
 ## 1. Problemes constates & Symptomes (Observation / Instrumentation)
 
-> Regle d'or : ne jamais deviner, toujours mesurer. Collez les messages d'erreur exacts et les sorties brutes des premieres commandes de diagnostic (`systemctl status`, `journalctl`, `ps`, `ls -la`, `ss`, etc.).
-
-- **Contexte** : (A completer)
-- **Symptome observe** : (A completer)
-
-```bash
-# Commande(s) d'observation et sortie brute
-```
+- **Contexte** : Module M05 (`M05-web-nginx`) exposant un virtualhost Nginx dedie au tag `5cbfd3`.
+- **Symptome observe** : Activation d'un bloc `server` Nginx distinct de `default`, servant `/var/www/tp-5cbfd3` sur le port `8643`.
 
 ## 2. Hypotheses & Journal d'investigation (Impasses incluses !)
 
-> Listez chronologiquement chaque hypothese testee (`H1`, `H2`, ...), y compris les commandes qui ont echoue ou mene a une fausse piste. Expliquez pourquoi chaque piste a ete ecartee ou retenue.
-
-### H1 — (Intitule de la premiere hypothese)
-
-- **Commande(s) testee(s)** :
-
 ```bash
-# Commande(s) executee(s), y compris erreurs ou impasses
+ls -la /etc/nginx/sites-enabled/
+grep -vE '^(#|$)' /etc/nginx/sites-available/tp-5cbfd3.conf
 ```
 
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
+- Lien actif : `/etc/nginx/sites-enabled/tp-5cbfd3.conf -> /etc/nginx/sites-available/tp-5cbfd3.conf`.
+- Contenu releve :
 
-### H2 — (Intitule de la deuxieme hypothese)
-
-- **Commande(s) testee(s)** :
-
-```bash
-# Commande(s) executee(s)
+```nginx
+server {
+    listen 8643;
+    server_name _;
+    root /var/www/tp-5cbfd3;
+    index index.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
 ```
-
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
 
 ## 3. Cause racine identifiee (Root Cause Analysis)
 
-> Expliquez techniquement et precisement pourquoi la panne se produisait (ou les contraintes architecturales pour un module de construction).
-
-(A completer)
+Nginx devait disposer d'un virtualhost configure dans `sites-available/`, active par lien symbolique dans `sites-enabled/` et recharge pour ecouter sur le port `8643`.
 
 ## 4. Solution appliquee & Justification
 
-> Indiquez les commandes exactes, extraits de configuration ou diffs appliques, et justifiez la proprete et la perennite du choix (respect des bonnes pratiques Linux, pas de `chmod 777`).
-
-```bash
-# Commandes / extraits de configuration appliques
-```
-
-- **Justification technique** : (A completer)
+- Configuration de `/etc/nginx/sites-available/tp-5cbfd3.conf`, activation dans `/etc/nginx/sites-enabled/tp-5cbfd3.conf` et rechargement Nginx [@nginx_docs].
+- **Justification technique** : L'isolation dans `sites-available/` preserve le site `default` et permet de tester la syntaxe avant rechargement.
 
 ## 5. Verification & Tests de non-recurrence
 
-> Prouvez par des commandes concretes que le probleme est resolu et survit a un rechargement ou redemarrage.
-
 ```bash
-# Commandes de verification post-resolution et sorties
+ls -la /etc/nginx/sites-enabled/
+./tp-cli check
+# [PASS] M05 (3.0 pts)
+# Score technique indicatif : 30.0 / 30.0 pts (9/9 modules valides)
 ```
 
 ## 6. Divulgation IA & References (Pandoc)
 
 ### Usage de l'IA sur ce ticket
 
-> Indiquez soit `Aucun LLM utilise sur ce ticket`, soit le modele utilise, le blocage exact soumis, les pistes proposees (meme erronees) et comment vous les avez validees sur votre VM.
-
-- **Modele utilise** : (Aucun LLM utilise sur ce ticket / Nom du modele)
-- **Blocage soumis** : (A completer si applicable)
-- **Pistes proposees & validation sur VM** : (A completer si applicable)
+- **Modele utilise** : Gemini (Google)
+- **Blocage soumis** : Verification du virtualhost `tp-5cbfd3.conf` et consolidation du ticket 005.
+- **Pistes proposees & validation sur VM** : Controle du lien `sites-enabled/tp-5cbfd3.conf`, des directives `listen 8643` / `root /var/www/tp-5cbfd3` et validation via `./tp-cli check` (`[PASS] M05 (3.0 pts)`).
 
 ### References bibliographiques (`references.bib`)
 
-> Citez toute documentation utilisee avec la syntaxe Pandoc `[@cle_citation]` et declarez chaque cle dans `references.bib` a la racine du depot.
-
-- Exemple : Documentation consulte pour la gestion des services [@man_systemd_service].
+- Documentation officielle Nginx [@nginx_docs].

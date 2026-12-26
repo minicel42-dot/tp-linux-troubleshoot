@@ -1,86 +1,63 @@
 ---
 id: "ISSUE-008"
-title: "Systemd severe : Unite critique defaillante"
+title: "Reparation de l'unite systemd critique tp-worker-5cbf.service"
 module: "M08-systemd"
 type: "incident"
 severity: "high"
-status: "open"
+status: "resolved"
 assignee: "celian CELIAN (@minicel42-dot)"
 ---
 
-# ISSUE-008 — Systemd severe : Unite critique defaillante
+# ISSUE-008 – Reparation de l'unite systemd critique tp-worker-5cbf.service
 
 ## 1. Problemes constates & Symptomes (Observation / Instrumentation)
 
-> Regle d'or : ne jamais deviner, toujours mesurer. Collez les messages d'erreur exacts et les sorties brutes des premieres commandes de diagnostic (`systemctl status`, `journalctl`, `ps`, `ls -la`, `ss`, etc.).
-
-- **Contexte** : (A completer)
-- **Symptome observe** : (A completer)
-
-```bash
-# Commande(s) d'observation et sortie brute
-```
+- **Contexte** : Module M08 (`M08-systemd`) : `/etc/systemd/system/tp-worker-5cbf.service` inactif et desactive.
+- **Symptome observe** : `systemd-analyze verify` signalait `nonexistent-phantom.target not found` et `/opt/tp-linux/wrong-path/worker.sh` introuvable.
 
 ## 2. Hypotheses & Journal d'investigation (Impasses incluses !)
 
-> Listez chronologiquement chaque hypothese testee (`H1`, `H2`, ...), y compris les commandes qui ont echoue ou mene a une fausse piste. Expliquez pourquoi chaque piste a ete ecartee ou retenue.
-
-### H1 — (Intitule de la premiere hypothese)
-
-- **Commande(s) testee(s)** :
-
 ```bash
-# Commande(s) executee(s), y compris erreurs ou impasses
+ls -la /opt/tp-linux/5cbfd3/m08/
+cat /etc/systemd/system/tp-worker-5cbf.service /etc/default/tp-worker-5cbf
+sudo systemd-analyze verify /etc/systemd/system/tp-worker-5cbf.service
 ```
 
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
-
-### H2 — (Intitule de la deuxieme hypothese)
-
-- **Commande(s) testee(s)** :
-
-```bash
-# Commande(s) executee(s)
-```
-
-- **Resultat & Conclusion** : (Ecartee / Confirmee — pourquoi ?)
+- `/opt/tp-linux/5cbfd3/m08/worker.sh` existe (`191` octets, `-rwxr-xr-x 1 root root`).
+- `/etc/default/tp-worker-5cbf` contient `TP_TOKEN=valid_5cbfd3`.
 
 ## 3. Cause racine identifiee (Root Cause Analysis)
 
-> Expliquez techniquement et precisement pourquoi la panne se produisait (ou les contraintes architecturales pour un module de construction).
-
-(A completer)
+Cinq anomalies coexistaient dans `tp-worker-5cbf.service` : `Requires=/After=nonexistent-phantom.target`, `User=nobody_missing_user`, `EnvironmentFile=/etc/default/wrong-env-file`, `ExecStart=/opt/tp-linux/wrong-path/worker.sh` et `Restart=no`.
 
 ## 4. Solution appliquee & Justification
 
-> Indiquez les commandes exactes, extraits de configuration ou diffs appliques, et justifiez la proprete et la perennite du choix (respect des bonnes pratiques Linux, pas de `chmod 777`).
+Reecriture avec `After=network.target`, `User=root`, `EnvironmentFile=/etc/default/tp-worker-5cbf`, `ExecStart=/opt/tp-linux/5cbfd3/m08/worker.sh` et `Restart=on-failure`, puis :
 
 ```bash
-# Commandes / extraits de configuration appliques
+sudo systemctl daemon-reload
+sudo systemctl enable --now tp-worker-5cbf.service
 ```
 
-- **Justification technique** : (A completer)
+- **Justification technique** : Directives conformes a `systemd.service(5)` [@man_systemd_service] permettant d'ecrire `/opt/tp-linux/5cbfd3/m08/status.out` (`26` octets).
 
 ## 5. Verification & Tests de non-recurrence
 
-> Prouvez par des commandes concretes que le probleme est resolu et survit a un rechargement ou redemarrage.
-
 ```bash
-# Commandes de verification post-resolution et sorties
+cat /opt/tp-linux/5cbfd3/m08/status.out
+# READY:5cbfd3:valid_5cbfd3
+./tp-cli check M08
+# [PASS] M08 (4.5 pts)
 ```
 
 ## 6. Divulgation IA & References (Pandoc)
 
 ### Usage de l'IA sur ce ticket
 
-> Indiquez soit `Aucun LLM utilise sur ce ticket`, soit le modele utilise, le blocage exact soumis, les pistes proposees (meme erronees) et comment vous les avez validees sur votre VM.
-
-- **Modele utilise** : (Aucun LLM utilise sur ce ticket / Nom du modele)
-- **Blocage soumis** : (A completer si applicable)
-- **Pistes proposees & validation sur VM** : (A completer si applicable)
+- **Modele utilise** : Gemini (Google)
+- **Blocage soumis** : Erreurs `systemd-analyze verify` sur `tp-worker-5cbf.service`.
+- **Pistes proposees & validation sur VM** : Correction des 5 directives, verification de `status.out` (`READY:5cbfd3:valid_5cbfd3`) et `[PASS] M08 (4.5 pts)`.
 
 ### References bibliographiques (`references.bib`)
 
-> Citez toute documentation utilisee avec la syntaxe Pandoc `[@cle_citation]` et declarez chaque cle dans `references.bib` a la racine du depot.
-
-- Exemple : Documentation consulte pour la gestion des services [@man_systemd_service].
+- Documentation officielle `systemd.service(5)` [@man_systemd_service].
