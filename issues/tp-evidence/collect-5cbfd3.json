@@ -1,0 +1,10 @@
+{
+  "team_tag": "5cbfd3",
+  "team_seed_prefix": "5cbfd3495beae2ab",
+  "team_port": 8643,
+  "collected_at_utc": "2026-12-26T11:03:09Z",
+  "deadline_paris": "2027-01-03 23:59:59",
+  "git_head": "14d3ddd45afb945195675911d76ea42f97856b6d",
+  "issue_count": 9,
+  "check_summary": {"modules":{"M01":true,"M02":true,"M03":true,"M04":true,"M05":true,"M06":true,"M07":true,"M08":true,"M09":true},"passed":9,"checked":9,"score":30.0,"max":30.0},
+  "fingerprint_sha256": "e9af00d4f1e8d4ca167995e983c037a8b589726bf3a300c0dd2cc72878d414f8"
